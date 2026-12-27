@@ -1,14 +1,10 @@
 version: 2
 updates:
-  - package-ecosystem: "github-actions"
-    directory: "/"
+  - package-ecosystem: github-actions
+    directory: /
     schedule:
-      interval: "monthly"
-    commit-message:
-      prefix: "ci"
-    # One pull request for all action updates, so actions that belong together (such as
-    # CodeQL init and analyze) are always bumped to the same version at once.
+      interval: monthly
+    # one pull request per month for all actions together
     groups:
-      github-actions:
-        patterns:
-          - "*"
+      actions:
+        patterns: ["*"]
