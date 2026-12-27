@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.9.5
+
+- Fixed: after switching the player off from Home Assistant, it still showed as on for up to
+  half a minute. It now shows as off as soon as the player confirms
+- Changed: a player in standby always shows as off, also when no MAC address is set. Before,
+  it was unavailable without one
+
 ## 2.9.4
 
 - CI: the OpenSSF Scorecard no longer fills the repository's Security tab with alerts; its

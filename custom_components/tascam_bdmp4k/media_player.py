@@ -79,12 +79,12 @@ class TascamMediaPlayer(TascamEntity, MediaPlayerEntity):
 
     @property
     def available(self) -> bool:
-        """Return True if the player can be used from Home Assistant.
+        """Return True, also for a player in standby.
 
-        With a MAC address an unreachable player can be switched on, so it is shown as
-        off. Without one nothing can be done with it, so it is unavailable.
+        A player that cannot be reached is normally just switched off, so it is shown as
+        off instead of unavailable, whether or not Home Assistant can switch it on.
         """
-        return super().available or (self.coordinator.last_update_success and self._mac is not None)
+        return self.coordinator.last_update_success
 
     @property
     def state(self) -> MediaPlayerState:
@@ -150,4 +150,5 @@ class TascamMediaPlayer(TascamEntity, MediaPlayerEntity):
                 translation_key="wake_on_lan_failed",
                 translation_placeholders={"error": str(err)},
             ) from err
+        self.coordinator.async_expect_player()
         await self.coordinator.async_request_refresh()

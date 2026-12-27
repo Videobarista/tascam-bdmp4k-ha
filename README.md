@@ -69,9 +69,8 @@ All entities belong to one device, **Tascam BD-MP4K**.
 Enable it on the device page: open the entity, then its settings. Entities you already had
 stay as they are.
 
-**When the player is in standby**, the media player shows **off** if a MAC address is set,
-because Home Assistant can switch it on again. Without a MAC address it is *unavailable*. The
-other entities are unavailable in both cases.
+**When the player is in standby**, the media player shows **off** and the other entities are
+unavailable. Home Assistant can switch it on again if a MAC address is set.
 
 Names, states and messages are available in English and Dutch.
 
@@ -129,6 +128,9 @@ The player pushes changes in playback, disc, chapter and title, including those 
 own remote control. They show up in Home Assistant straight away. The remaining and elapsed
 time are not pushed, so those are read every 10 seconds, together with everything else as a
 fallback. A player in standby is contacted once per 10 seconds, without retries.
+
+Switched off from Home Assistant, the player shows as off right away. Switched off with its
+own remote control, it can take up to half a minute: it leaves the network without a word.
 
 The BD-MP4K protocol requires that the TCP connection stays open and accepts **only one
 client** at a time. The integration keeps a single shared connection for all entities and

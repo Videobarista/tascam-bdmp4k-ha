@@ -52,6 +52,11 @@ class TascamEntity(CoordinatorEntity[TascamCoordinator]):
             await self.coordinator.client.async_send(command)
         except TascamError as err:
             _LOGGER.debug("Command %s failed: %s", command, err)
+            if command == CMD_POWER_OFF and not isinstance(err, TascamNackError):
+                # A player that cannot be reached is off already, or it dropped the
+                # connection on its way to standby: just what was asked for.
+                await self.coordinator.async_powered_off()
+                return
             # Refresh in the background: with an unreachable player this takes a
             # while, and the error should not have to wait for it.
             self.coordinator.config_entry.async_create_task(
@@ -61,11 +66,11 @@ class TascamEntity(CoordinatorEntity[TascamCoordinator]):
                 key = "player_busy"
             elif isinstance(err, TascamNackError):
                 key = "command_refused"
-            elif command == CMD_POWER_OFF:
-                # A player that cannot be reached is off already, or it dropped the
-                # connection on its way to standby: just what was asked for.
-                return
             else:
                 key = "player_unreachable"
             raise HomeAssistantError(translation_domain=DOMAIN, translation_key=key) from err
+        if command == CMD_POWER_OFF:
+            await self.coordinator.async_powered_off()
+            return
+        self.coordinator.async_expect_player()
         await self.coordinator.async_request_refresh()

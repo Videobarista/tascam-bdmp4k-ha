@@ -25,6 +25,7 @@ from homeassistant.const import (
     SERVICE_TURN_OFF,
     SERVICE_TURN_ON,
     STATE_OFF,
+    STATE_UNAVAILABLE,
     EntityCategory,
 )
 from homeassistant.core import HomeAssistant
@@ -232,6 +233,96 @@ async def test_turn_off_drops_the_connection(
     )
     await hass.async_block_till_done()
     assert hass.states.get(MEDIA_PLAYER).state == STATE_OFF
+
+    await _unload(hass, mock_config_entry_mac)
+
+
+@pytest.mark.parametrize(
+    ("domain", "service", "entity_id"),
+    [
+        (MEDIA_PLAYER_DOMAIN, SERVICE_TURN_OFF, MEDIA_PLAYER),
+        (BUTTON_DOMAIN, SERVICE_PRESS, "button.tascam_bd_mp4k_power_off_standby"),
+    ],
+)
+async def test_turn_off_shows_at_once(
+    hass: HomeAssistant,
+    player: FakePlayer,
+    mock_config_entry: MockConfigEntry,
+    domain: str,
+    service: str,
+    entity_id: str,
+) -> None:
+    """The player is off as soon as it confirms, although it still answers for a moment."""
+    await _setup(hass, mock_config_entry)
+    coordinator = mock_config_entry.runtime_data
+    assert player.notify is not None
+
+    with patch("custom_components.tascam_bdmp4k.coordinator.monotonic") as clock:
+        clock.return_value = 100.0
+        await hass.services.async_call(domain, service, {ATTR_ENTITY_ID: entity_id}, blocking=True)
+        assert hass.states.get(MEDIA_PLAYER).state == STATE_OFF
+        assert hass.states.get("sensor.tascam_bd_mp4k_disc_status").state == STATE_UNAVAILABLE
+        assert player.sent[-1] == "!7PWR00"
+
+        # While it shuts down, it is left alone and its last words are ignored.
+        clock.return_value = 119.0
+        player.sent.clear()
+        player.notify("!7SSTST")
+        await coordinator.async_refresh()
+        await hass.async_block_till_done()
+        assert hass.states.get(MEDIA_PLAYER).state == STATE_OFF
+        assert player.sent == []
+
+        # After that the polls decide: here someone switched it on with the remote.
+        clock.return_value = 121.0
+        await coordinator.async_refresh()
+        await hass.async_block_till_done()
+        assert hass.states.get(MEDIA_PLAYER).state == "playing"
+
+    await _unload(hass, mock_config_entry)
+
+
+async def test_turn_off_during_a_poll(
+    hass: HomeAssistant, player: FakePlayer, mock_config_entry: MockConfigEntry
+) -> None:
+    """A poll that was already running does not bring the player back."""
+    await _setup(hass, mock_config_entry)
+    coordinator = mock_config_entry.runtime_data
+    answer = player.client.async_send.side_effect
+
+    async def switch_off_halfway(command: str, *, retry: bool = True) -> str | None:
+        if command == "!7?MST":
+            await coordinator.async_powered_off()
+        return await answer(command, retry=retry)
+
+    player.client.async_send.side_effect = switch_off_halfway
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    assert hass.states.get(MEDIA_PLAYER).state == STATE_OFF
+
+    await _unload(hass, mock_config_entry)
+
+
+@pytest.mark.parametrize("service", [SERVICE_TURN_ON, SERVICE_MEDIA_PLAY])
+async def test_use_right_after_turning_off(
+    hass: HomeAssistant, player: FakePlayer, mock_config_entry_mac: MockConfigEntry, service: str
+) -> None:
+    """Someone who changes their mind does not have to wait for the shutdown to end."""
+    await _setup(hass, mock_config_entry_mac)
+    await hass.services.async_call(
+        MEDIA_PLAYER_DOMAIN, SERVICE_TURN_OFF, {ATTR_ENTITY_ID: MEDIA_PLAYER}, blocking=True
+    )
+    assert hass.states.get(MEDIA_PLAYER).state == STATE_OFF
+
+    with patch(
+        "custom_components.tascam_bdmp4k.media_player.async_send_magic_packet", new=AsyncMock()
+    ):
+        await hass.services.async_call(
+            MEDIA_PLAYER_DOMAIN, service, {ATTR_ENTITY_ID: MEDIA_PLAYER}, blocking=True
+        )
+    await mock_config_entry_mac.runtime_data.async_refresh()
+    await hass.async_block_till_done()
+    assert hass.states.get(MEDIA_PLAYER).state == "playing"
 
     await _unload(hass, mock_config_entry_mac)
 

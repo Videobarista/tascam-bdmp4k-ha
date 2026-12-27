@@ -66,8 +66,8 @@ rules:
   entity-unavailable:
     status: done
     comment: >-
-      With a MAC address the media player shows off in standby, because Wake-on-LAN can
-      switch it on; without one it is unavailable, like all other entities.
+      The player leaves the network in standby. The media player then shows off, which is
+      what it is; all other entities are unavailable.
   integration-owner: done
   log-when-unavailable: done
   parallel-updates:

@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 import logging
+from time import monotonic
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
@@ -28,6 +29,10 @@ from .protocol import TascamClient, TascamConnectionError, TascamNackError
 _LOGGER = logging.getLogger(__name__)
 
 type TascamConfigEntry = ConfigEntry[TascamCoordinator]
+
+# After it confirmed the power off command, the player still answers for a moment and then
+# leaves the network. For this long it is not contacted and whatever it says is ignored.
+SHUTDOWN_TIME = 20  # seconds
 
 
 @dataclass
@@ -99,7 +104,28 @@ class TascamCoordinator(DataUpdateCoordinator[TascamState]):
         self.client = client
         # Whether the player answered last time; None until the first poll.
         self._reachable: bool | None = None
+        self._shutdown_until = 0.0
         client.set_notification_callback(self._handle_notification)
+
+    @property
+    def _shutting_down(self) -> bool:
+        """Return True while the player is on its way to standby."""
+        return monotonic() < self._shutdown_until
+
+    async def async_powered_off(self) -> None:
+        """Show the player as off, now that it was switched off from Home Assistant.
+
+        Without this it would look switched on until the polls run into their timeouts.
+        """
+        self._shutdown_until = monotonic() + SHUTDOWN_TIME
+        await self.client.async_disconnect()
+        self._set_reachable(False)
+        self.async_set_updated_data(TascamState())
+
+    @callback
+    def async_expect_player(self) -> None:
+        """Contact the player again: it was switched on, or it accepted a command."""
+        self._shutdown_until = 0.0
 
     @callback
     def _set_reachable(self, reachable: bool) -> None:
@@ -128,7 +154,7 @@ class TascamCoordinator(DataUpdateCoordinator[TascamState]):
         """
         body = message.removeprefix("!7")
         state = self.data
-        if state is None:
+        if state is None or self._shutting_down:
             return
         if body.startswith("SST"):
             code = body.removeprefix("SST")
@@ -186,7 +212,13 @@ class TascamCoordinator(DataUpdateCoordinator[TascamState]):
 
     async def _async_update_data(self) -> TascamState:
         """Fetch the current state from the device."""
+        if self._shutting_down:
+            return TascamState()
         state = await self._fetch_state()
+        if self._shutting_down:
+            # Switched off during this poll, so the answers are outdated already.
+            await self.client.async_disconnect()
+            return TascamState()
         self._set_reachable(state.available)
         return state
 

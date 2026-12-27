@@ -123,10 +123,9 @@ async def test_stop_listener_removed_on_unload(
 @pytest.mark.parametrize(
     ("entry_fixture", "state"),
     [
-        # With a MAC address it can be switched on, so it is off.
+        # Off, whether or not Home Assistant can switch it on again.
         ("mock_config_entry_mac", STATE_OFF),
-        # Without one nothing can be done with it.
-        ("mock_config_entry", STATE_UNAVAILABLE),
+        ("mock_config_entry", STATE_OFF),
     ],
 )
 async def test_setup_while_player_is_off(
@@ -416,7 +415,7 @@ async def test_notification_brings_player_back(
     caplog.set_level(logging.INFO, logger="custom_components.tascam_bdmp4k")
     player.reachable = False
     await _setup(hass, mock_config_entry)
-    assert hass.states.get(MEDIA_PLAYER).state == STATE_UNAVAILABLE
+    assert hass.states.get(MEDIA_PLAYER).state == STATE_OFF
     assert player.notify is not None
 
     player.reachable = True
