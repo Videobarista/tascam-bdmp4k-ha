@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.9.4
+
+- CI: the OpenSSF Scorecard no longer fills the repository's Security tab with alerts; its
+  results stay available through the badge
+- No changes to the integration itself
+
 ## 2.9.3
 
 - Added: a fuzz test that feeds random and damaged messages to the protocol parser in every
