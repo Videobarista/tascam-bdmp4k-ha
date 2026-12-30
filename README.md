@@ -1,5 +1,7 @@
 # Tascam BD-MP4K for Home Assistant
 
+<!-- ha-marketplace:exclude-start -->
+
 [![Hassfest](https://github.com/Videobarista/tascam_bdmp4k/actions/workflows/hassfest.yml/badge.svg?branch=main)](https://github.com/Videobarista/tascam_bdmp4k/actions/workflows/hassfest.yml)
 [![HACS validation](https://github.com/Videobarista/tascam_bdmp4k/actions/workflows/hacs.yml/badge.svg?branch=main)](https://github.com/Videobarista/tascam_bdmp4k/actions/workflows/hacs.yml)
 [![CodeQL](https://github.com/Videobarista/tascam_bdmp4k/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Videobarista/tascam_bdmp4k/actions/workflows/codeql.yml)
@@ -15,6 +17,8 @@
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Videobarista/tascam_bdmp4k/badge)](https://scorecard.dev/viewer/?uri=github.com/Videobarista/tascam_bdmp4k)
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Videobarista&repository=tascam_bdmp4k&category=integration)
+
+<!-- ha-marketplace:exclude-end -->
 
 Control a **Tascam BD-MP4K** professional Blu-ray player from Home Assistant over its
 Ethernet control protocol (TCP port 9030): transport control, disc and playback status,
@@ -74,6 +78,8 @@ unavailable. Home Assistant can switch it on again if a MAC address is set.
 
 Names, states and messages are available in English and Dutch.
 
+<!-- ha-marketplace:exclude-start -->
+
 ## Installation
 
 ### HACS (recommended)
@@ -94,6 +100,8 @@ Adding it by hand works too:
 1. Copy `custom_components/tascam_bdmp4k` into the `custom_components` folder of your
    Home Assistant configuration.
 2. Restart Home Assistant.
+
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
@@ -227,6 +235,8 @@ actions:
 - **No volume control.** The integration offers mute on and mute off only.
 - The player refuses status requests that do not apply to its current mode, for example the
   remaining time while stopped. Those values show as *unknown*; that is normal.
+- The media player shows *unknown* when the player does not say what it is doing, or reports
+  a mode this integration does not know. **Download diagnostics** shows the code it sent.
 
 ## Troubleshooting
 
@@ -297,6 +307,8 @@ Some rules do not apply to this player. The main one is discovery: it was built 
 reason per rule are recorded in
 [`quality_scale.yaml`](custom_components/tascam_bdmp4k/quality_scale.yaml).
 
+<!-- ha-marketplace:exclude-start -->
+
 ## Development
 
 The tests use Home Assistant's own test package, `pytest-homeassistant`, on the same
@@ -309,6 +321,8 @@ pytest --cov --cov-report=term-missing
 
 Code style is checked with [Ruff](https://docs.astral.sh/ruff/) (configuration in
 `ruff.toml`); see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+<!-- ha-marketplace:exclude-end -->
 
 ## Local only
 
@@ -344,6 +358,13 @@ everything the player sends as untrusted, but the real protection is the network
 player on an isolated VLAN and allow port 9030 only from Home Assistant. See
 [SECURITY.md](SECURITY.md) for the safeguards and a recommended network setup.
 
+<!-- ha-marketplace:exclude-start -->
+
+If this integration is useful to you, a ⭐ on
+[GitHub](https://github.com/Videobarista/tascam_bdmp4k) helps other users find it.
+
+<!-- ha-marketplace:exclude-end -->
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
@@ -351,6 +372,6 @@ MIT — see [LICENSE](LICENSE).
 ## Disclaimer
 
 This integration is not affiliated with or endorsed by TEAC Corporation. Tascam, TEAC and
-BD-MP4K are trademarks of their respective owners. The icon and logo shown in Home
-Assistant come from the [home-assistant/brands](https://github.com/home-assistant/brands)
-repository; see [Brand/](Brand/README.md).
+BD-MP4K are trademarks of their respective owners. The icon shown in Home Assistant is a
+generic disc-player icon drawn for this project, not manufacturer artwork; see
+[Brand/](Brand/README.md).

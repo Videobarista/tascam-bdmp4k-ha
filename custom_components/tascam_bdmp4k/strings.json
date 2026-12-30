@@ -19,14 +19,14 @@
         "title": "Change the Tascam BD-MP4K",
         "description": "Change the network address or MAC address of your player. A new address is tested first, so switch the player on before you change it.",
         "data": {
-          "host": "Host",
-          "port": "Port",
-          "mac": "MAC address (optional)"
+          "host": "[%key:component::tascam_bdmp4k::config::step::user::data::host%]",
+          "port": "[%key:component::tascam_bdmp4k::config::step::user::data::port%]",
+          "mac": "[%key:component::tascam_bdmp4k::config::step::user::data::mac%]"
         },
         "data_description": {
-          "host": "IP address or host name of the player.",
-          "port": "TCP control port. The player always uses 9030.",
-          "mac": "Needed to switch the player on with Wake-on-LAN, for example aa:bb:cc:dd:ee:ff. Also enable network standby on the player itself."
+          "host": "[%key:component::tascam_bdmp4k::config::step::user::data_description::host%]",
+          "port": "[%key:component::tascam_bdmp4k::config::step::user::data_description::port%]",
+          "mac": "[%key:component::tascam_bdmp4k::config::step::user::data_description::mac%]"
         }
       }
     },

@@ -87,13 +87,18 @@ class TascamMediaPlayer(TascamEntity, MediaPlayerEntity):
         return self.coordinator.last_update_success
 
     @property
-    def state(self) -> MediaPlayerState:
-        """Return the state of the player."""
+    def state(self) -> MediaPlayerState | None:
+        """Return the state of the player.
+
+        A mode the player did not report, or reported with a code that is not known, is
+        shown as unknown rather than guessed as idle.
+        """
         data = self.coordinator.data
         if not data.available:
             return MediaPlayerState.OFF
-        status = data.playback_status or ""
-        return STATE_MAP.get(status, MediaPlayerState.IDLE)
+        if data.playback_status is None:
+            return None
+        return STATE_MAP.get(data.playback_status)
 
     @property
     def media_position(self) -> int | None:

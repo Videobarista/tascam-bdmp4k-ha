@@ -86,3 +86,35 @@ async def test_message_before_the_end(
         await mock_config_entry.runtime_data.async_refresh()
         await hass.async_block_till_done()
     assert len(notify) == 1
+
+
+def test_marketplace_leaves_out_only_github_parts() -> None:
+    """The Marketplace hides the badges, installation, development and the star request.
+
+    A start marker without an end marker would hide the rest of the README there.
+    """
+    text = README.read_text(encoding="utf-8")
+    starts = re.findall(r"<!--\s*ha-marketplace:exclude-start\s*-->", text)
+    ends = re.findall(r"<!--\s*ha-marketplace:exclude-end\s*-->", text)
+    assert len(starts) == len(ends) == 4
+
+    shown = re.sub(
+        r"<!--\s*ha-marketplace:exclude-start\s*-->.*?<!--\s*ha-marketplace:exclude-end\s*-->",
+        "",
+        text,
+        flags=re.S,
+    )
+    headings = re.findall(r"^## (.+)$", shown, re.M)
+    assert "Installation" not in headings
+    assert "Development" not in headings
+    assert "badges/hacs_repository.svg" not in shown
+    assert "⭐" not in shown
+    for heading in (
+        "Entities",
+        "Configuration",
+        "Examples",
+        "Known limitations",
+        "Security",
+        "License",
+    ):
+        assert heading in headings

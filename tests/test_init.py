@@ -8,8 +8,9 @@ from unittest.mock import AsyncMock, call, patch
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.tascam_bdmp4k.const import DEFAULT_PORT, DOMAIN
+from custom_components.tascam_bdmp4k.const import DEFAULT_PORT, DOMAIN, PLAYBACK_STATUS_MAP
 from custom_components.tascam_bdmp4k.coordinator import TascamCoordinator
+from custom_components.tascam_bdmp4k.media_player import STATE_MAP
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import (
     CONF_HOST,
@@ -219,14 +220,32 @@ async def test_poll_with_unsupported_requests(
 async def test_poll_with_unknown_playback_status(
     hass: HomeAssistant, player: FakePlayer, mock_config_entry: MockConfigEntry
 ) -> None:
-    """An unknown transport code does not break the enum sensor."""
+    """An unknown transport code shows as unknown, not as a guess, and breaks nothing."""
     player.answers["!7?SST"] = "!7SSTZZ"
     await _setup(hass, mock_config_entry)
 
-    assert hass.states.get(MEDIA_PLAYER).state == "idle"
+    assert hass.states.get(MEDIA_PLAYER).state == STATE_UNKNOWN
     assert hass.states.get("sensor.tascam_bd_mp4k_playback_status").state == STATE_UNKNOWN
 
     await _unload(hass, mock_config_entry)
+
+
+async def test_unanswered_first_status_is_unknown(
+    hass: HomeAssistant, player: FakePlayer, mock_config_entry: MockConfigEntry
+) -> None:
+    """A player that does not tell its mode yet is on, but in an unknown state."""
+    del player.answers["!7?SST"]
+    await _setup(hass, mock_config_entry)
+
+    assert hass.states.get(MEDIA_PLAYER).state == STATE_UNKNOWN
+    assert hass.states.get("sensor.tascam_bd_mp4k_disc_status").state != STATE_UNAVAILABLE
+
+    await _unload(hass, mock_config_entry)
+
+
+def test_every_playback_status_has_a_media_player_state() -> None:
+    """Every mode the integration knows maps to a media player state."""
+    assert set(PLAYBACK_STATUS_MAP.values()) == set(STATE_MAP)
 
 
 async def test_connection_lost_during_poll(

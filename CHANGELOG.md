@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.10.1
+
+- Added: the integration brings its own icon, so Home Assistant and HACS show it without
+  the Home Assistant brands repository. It is a generic disc-player icon drawn for this
+  project, not the Tascam logo
+- Added: the integration tells the Marketplace (Home Assistant 2026.11 and later) what it is
+  and how it connects: category Media & entertainment › TV & streaming, connectivity Local
+  network
+- Added: the Marketplace leaves out the parts of the README that are only meant for GitHub:
+  the badges, the installation steps, the development notes and the request for a star
+- Changed: when the player does not say what it is doing, or reports a mode that is not
+  known, the media player shows unknown instead of guessing idle
+- CI: the hassfest and HACS checks now also fail on warnings, like the HACS default store
+  check shows them
+- Fixed: hassfest warned that the reconfigure texts copied those of the setup step; they now
+  refer to them
+
 ## 2.9.5
 
 - Fixed: after switching the player off from Home Assistant, it still showed as on for up to

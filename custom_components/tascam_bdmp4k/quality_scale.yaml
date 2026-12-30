@@ -16,7 +16,7 @@ rules:
       fallback and reads the elapsed and remaining time, which the player does not push.
   brands:
     status: done
-    comment: Icon and logo are in home-assistant/brands (custom_integrations/tascam_bdmp4k).
+    comment: A generic icon (icon.png, icon@2x.png) ships in the integration's brand/ folder.
   common-modules: done
   config-flow-test-coverage: done
   config-flow: done
