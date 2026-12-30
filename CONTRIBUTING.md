@@ -12,7 +12,7 @@ IP and MAC address. Enable debug logging by adding this to `configuration.yaml`:
 logger:
   default: info
   logs:
-    custom_components.tascam_bdmp4k: debug
+    custom_components.tascam_bdmp4k_ha: debug
 ```
 
 The protocol layer logs every command, reply and pushed notification at debug level, which
@@ -75,4 +75,4 @@ into a translated error. Every name, state and message goes in `strings.json`,
 ## Quality scale
 
 The integration is aligned with the Gold tier. A change that affects a rule also updates
-`custom_components/tascam_bdmp4k/quality_scale.yaml` and the README.
+`custom_components/tascam_bdmp4k_ha/quality_scale.yaml` and the README.

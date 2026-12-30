@@ -2,21 +2,21 @@
 
 <!-- ha-marketplace:exclude-start -->
 
-[![Hassfest](https://github.com/Videobarista/tascam_bdmp4k/actions/workflows/hassfest.yml/badge.svg?branch=main)](https://github.com/Videobarista/tascam_bdmp4k/actions/workflows/hassfest.yml)
-[![HACS validation](https://github.com/Videobarista/tascam_bdmp4k/actions/workflows/hacs.yml/badge.svg?branch=main)](https://github.com/Videobarista/tascam_bdmp4k/actions/workflows/hacs.yml)
-[![CodeQL](https://github.com/Videobarista/tascam_bdmp4k/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Videobarista/tascam_bdmp4k/actions/workflows/codeql.yml)
-[![Ruff](https://github.com/Videobarista/tascam_bdmp4k/actions/workflows/ruff.yml/badge.svg?branch=main)](https://github.com/Videobarista/tascam_bdmp4k/actions/workflows/ruff.yml)
-[![Tests](https://github.com/Videobarista/tascam_bdmp4k/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Videobarista/tascam_bdmp4k/actions/workflows/tests.yml)
+[![Hassfest](https://github.com/Videobarista/tascam-bdmp4k-ha/actions/workflows/hassfest.yml/badge.svg?branch=main)](https://github.com/Videobarista/tascam-bdmp4k-ha/actions/workflows/hassfest.yml)
+[![HACS validation](https://github.com/Videobarista/tascam-bdmp4k-ha/actions/workflows/hacs.yml/badge.svg?branch=main)](https://github.com/Videobarista/tascam-bdmp4k-ha/actions/workflows/hacs.yml)
+[![CodeQL](https://github.com/Videobarista/tascam-bdmp4k-ha/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Videobarista/tascam-bdmp4k-ha/actions/workflows/codeql.yml)
+[![Ruff](https://github.com/Videobarista/tascam-bdmp4k-ha/actions/workflows/ruff.yml/badge.svg?branch=main)](https://github.com/Videobarista/tascam-bdmp4k-ha/actions/workflows/ruff.yml)
+[![Tests](https://github.com/Videobarista/tascam-bdmp4k-ha/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Videobarista/tascam-bdmp4k-ha/actions/workflows/tests.yml)
 [![HACS custom](https://img.shields.io/badge/HACS-custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
 [![Quality scale: Gold (aligned)](https://img.shields.io/badge/quality%20scale-gold%20(aligned)-ffd700.svg)](https://developers.home-assistant.io/docs/core/integration-quality-scale/)
-[![Local only](https://github.com/Videobarista/tascam_bdmp4k/actions/workflows/local-only.yml/badge.svg?branch=main)](https://github.com/Videobarista/tascam_bdmp4k/actions/workflows/local-only.yml)
-[![IoT class](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FVideobarista%2Ftascam_bdmp4k%2Fmain%2Fcustom_components%2Ftascam_bdmp4k%2Fmanifest.json&query=%24.iot_class&label=IoT%20class&color=41BDF5)](#local-only)
+[![Local only](https://github.com/Videobarista/tascam-bdmp4k-ha/actions/workflows/local-only.yml/badge.svg?branch=main)](https://github.com/Videobarista/tascam-bdmp4k-ha/actions/workflows/local-only.yml)
+[![IoT class](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FVideobarista%2Ftascam-bdmp4k-ha%2Fmain%2Fcustom_components%2Ftascam_bdmp4k_ha%2Fmanifest.json&query=%24.iot_class&label=IoT%20class&color=41BDF5)](#local-only)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Code style: Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
-[![Release](https://img.shields.io/github/v/release/Videobarista/tascam_bdmp4k?display_name=tag)](https://github.com/Videobarista/tascam_bdmp4k/releases)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Videobarista/tascam_bdmp4k/badge)](https://scorecard.dev/viewer/?uri=github.com/Videobarista/tascam_bdmp4k)
+[![Release](https://img.shields.io/github/v/release/Videobarista/tascam-bdmp4k-ha?display_name=tag)](https://github.com/Videobarista/tascam-bdmp4k-ha/releases)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Videobarista/tascam-bdmp4k-ha/badge)](https://scorecard.dev/viewer/?uri=github.com/Videobarista/tascam-bdmp4k-ha)
 
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Videobarista&repository=tascam_bdmp4k&category=integration)
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Videobarista&repository=tascam-bdmp4k-ha&category=integration)
 
 <!-- ha-marketplace:exclude-end -->
 
@@ -85,21 +85,35 @@ Names, states and messages are available in English and Dutch.
 ### HACS (recommended)
 
 Click the **Open in HACS** badge above, or
-[this link](https://my.home-assistant.io/redirect/hacs_repository/?owner=Videobarista&repository=tascam_bdmp4k&category=integration),
+[this link](https://my.home-assistant.io/redirect/hacs_repository/?owner=Videobarista&repository=tascam-bdmp4k-ha&category=integration),
 to open this repository in HACS on your own Home Assistant instance. Download it and
 restart Home Assistant.
 
 Adding it by hand works too:
 
 1. In HACS, open the menu (three dots) and choose **Custom repositories**.
-2. Add `https://github.com/Videobarista/tascam_bdmp4k` with type **Integration**.
+2. Add `https://github.com/Videobarista/tascam-bdmp4k-ha` with type **Integration**.
 3. Download **Tascam BD-MP4K** and restart Home Assistant.
 
 ### Manual
 
-1. Copy `custom_components/tascam_bdmp4k` into the `custom_components` folder of your
+1. Copy `custom_components/tascam_bdmp4k_ha` into the `custom_components` folder of your
    Home Assistant configuration.
 2. Restart Home Assistant.
+
+### Upgrading from version 2
+
+Version 3 has a new domain, `tascam_bdmp4k_ha` (it was `tascam_bdmp4k`), and this
+repository was renamed from `tascam_bdmp4k` to `tascam-bdmp4k-ha`. Home Assistant sees it as
+a new integration, so it cannot take over the old setup. Moving over takes a few minutes:
+
+1. Write down the entity IDs your dashboards and automations use.
+2. In **Settings → Devices & services**, delete the old **Tascam BD-MP4K** entry.
+3. In HACS, remove the old download. If you added this repository as a custom repository,
+   remove that too and add `https://github.com/Videobarista/tascam-bdmp4k-ha` instead.
+4. Restart Home Assistant, download version 3, restart again and add the player as above.
+5. Give the entities their old IDs back. Renaming the device does this in one go: when Home
+   Assistant asks whether to rename the entity IDs as well, choose **Rename**.
 
 <!-- ha-marketplace:exclude-end -->
 
@@ -109,7 +123,7 @@ Adding it by hand works too:
 
 Go to **Settings → Devices & services → Add integration** and search for
 **Tascam BD-MP4K**, or use
-[this link](https://my.home-assistant.io/redirect/config_flow_start/?domain=tascam_bdmp4k).
+[this link](https://my.home-assistant.io/redirect/config_flow_start/?domain=tascam_bdmp4k_ha).
 
 | Field | Description |
 |---|---|
@@ -275,14 +289,14 @@ says once when the player disappears and once when it is back.
 
 Open the device page and choose **Download diagnostics**. The file shows what the player
 reports, without your IP and MAC address, so it can be attached to an
-[issue](https://github.com/Videobarista/tascam_bdmp4k/issues). To see every command, reply and
+[issue](https://github.com/Videobarista/tascam-bdmp4k-ha/issues). To see every command, reply and
 notification, enable debug logging:
 
 ```yaml
 logger:
   default: info
   logs:
-    custom_components.tascam_bdmp4k: debug
+    custom_components.tascam_bdmp4k_ha: debug
 ```
 
 ## Removal
@@ -290,7 +304,7 @@ logger:
 1. Go to **Settings → Devices & services** and open **Tascam BD-MP4K**.
 2. Open the menu (three dots) next to the entry and choose **Delete**.
 3. To remove the files as well: in HACS, open **Tascam BD-MP4K** and choose **Remove**, or
-   delete `custom_components/tascam_bdmp4k` for a manual installation. Restart Home
+   delete `custom_components/tascam_bdmp4k_ha` for a manual installation. Restart Home
    Assistant afterwards.
 
 Nothing is changed on the player itself.
@@ -305,7 +319,7 @@ with Home Assistant itself, so this is a self-assessment, not an official rating
 Some rules do not apply to this player. The main one is discovery: it was built in version
 2.7.0 and removed again, because Home Assistant did not find the player. The status and the
 reason per rule are recorded in
-[`quality_scale.yaml`](custom_components/tascam_bdmp4k/quality_scale.yaml).
+[`quality_scale.yaml`](custom_components/tascam_bdmp4k_ha/quality_scale.yaml).
 
 <!-- ha-marketplace:exclude-start -->
 
@@ -361,7 +375,7 @@ player on an isolated VLAN and allow port 9030 only from Home Assistant. See
 <!-- ha-marketplace:exclude-start -->
 
 If this integration is useful to you, a ⭐ on
-[GitHub](https://github.com/Videobarista/tascam_bdmp4k) helps other users find it.
+[GitHub](https://github.com/Videobarista/tascam-bdmp4k-ha) helps other users find it.
 
 <!-- ha-marketplace:exclude-end -->
 

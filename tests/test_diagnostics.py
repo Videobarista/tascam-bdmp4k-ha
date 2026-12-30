@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.tascam_bdmp4k.diagnostics import async_get_config_entry_diagnostics
+from custom_components.tascam_bdmp4k_ha.diagnostics import async_get_config_entry_diagnostics
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.json import json_dumps
 

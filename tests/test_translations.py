@@ -9,11 +9,11 @@ from typing import Any
 
 import pytest
 
-INTEGRATION = Path(__file__).resolve().parents[1] / "custom_components" / "tascam_bdmp4k"
+INTEGRATION = Path(__file__).resolve().parents[1] / "custom_components" / "tascam_bdmp4k_ha"
 
 # strings.json points to a text it already has with a reference, as hassfest asks;
 # translations/en.json, which Home Assistant reads, holds the text itself.
-REFERENCE = re.compile(r"^\[%key:component::tascam_bdmp4k::(.+)%\]$")
+REFERENCE = re.compile(r"^\[%key:component::tascam_bdmp4k_ha::(.+)%\]$")
 
 
 def _load(name: str) -> dict[str, Any]:
@@ -58,9 +58,10 @@ def _english() -> dict[str, Any]:
 def test_strings_use_references() -> None:
     """The reconfigure step points to the texts of the user step instead of copying them."""
     reconfigure = _load("strings.json")["config"]["step"]["reconfigure"]
+    prefix = "[%key:component::tascam_bdmp4k_ha::config::step::user"
     for kind in ("data", "data_description"):
         for field, text in reconfigure[kind].items():
-            assert text == f"[%key:component::tascam_bdmp4k::config::step::user::{kind}::{field}%]"
+            assert text == f"{prefix}::{kind}::{field}%]"
 
 
 def test_english_equals_strings() -> None:

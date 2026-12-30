@@ -9,8 +9,8 @@ from unittest.mock import AsyncMock, MagicMock, patch
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.tascam_bdmp4k.const import DEFAULT_PORT, DOMAIN
-from custom_components.tascam_bdmp4k.protocol import (
+from custom_components.tascam_bdmp4k_ha.const import DEFAULT_PORT, DOMAIN
+from custom_components.tascam_bdmp4k_ha.protocol import (
     TascamBusyError,
     TascamConnectionError,
     TascamNackError,
@@ -99,9 +99,9 @@ def player() -> Generator[FakePlayer]:
     """Patch the protocol client everywhere it is created; return the fake player."""
     fake = FakePlayer()
     with (
-        patch("custom_components.tascam_bdmp4k.TascamClient", return_value=fake.client),
+        patch("custom_components.tascam_bdmp4k_ha.TascamClient", return_value=fake.client),
         patch(
-            "custom_components.tascam_bdmp4k.config_flow.TascamClient",
+            "custom_components.tascam_bdmp4k_ha.config_flow.TascamClient",
             return_value=fake.client,
         ),
     ):
@@ -113,9 +113,9 @@ async def mock_setup_entry(hass: HomeAssistant) -> AsyncGenerator[AsyncMock]:
     """Skip setting up and unloading the entry, for config flow tests."""
     with (
         patch(
-            "custom_components.tascam_bdmp4k.async_setup_entry", return_value=True
+            "custom_components.tascam_bdmp4k_ha.async_setup_entry", return_value=True
         ) as setup_entry,
-        patch("custom_components.tascam_bdmp4k.async_unload_entry", return_value=True),
+        patch("custom_components.tascam_bdmp4k_ha.async_unload_entry", return_value=True),
     ):
         yield setup_entry
         # Unload while unloading is still faked, not when Home Assistant stops.

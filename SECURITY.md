@@ -13,7 +13,7 @@ newest release before reporting an issue.
 ## Reporting a vulnerability
 
 Please **do not** open a public issue for security problems. Report them privately through
-GitHub: [Security → Report a vulnerability](https://github.com/Videobarista/tascam_bdmp4k/security/advisories/new).
+GitHub: [Security → Report a vulnerability](https://github.com/Videobarista/tascam-bdmp4k-ha/security/advisories/new).
 
 You can expect an acknowledgement within 14 days. This is a hobby project maintained in spare
 time, so fixes are made on a best-effort basis; credit is given in the release notes unless

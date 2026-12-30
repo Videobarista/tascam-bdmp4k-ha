@@ -7,8 +7,8 @@ from typing import Any
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.tascam_bdmp4k.const import DEFAULT_PORT, DOMAIN
-from custom_components.tascam_bdmp4k.protocol import TascamConnectionError
+from custom_components.tascam_bdmp4k_ha.const import DEFAULT_PORT, DOMAIN
+from custom_components.tascam_bdmp4k_ha.protocol import TascamConnectionError
 from homeassistant.config_entries import SOURCE_USER, ConfigFlowResult
 from homeassistant.const import CONF_HOST, CONF_MAC, CONF_PORT
 from homeassistant.core import HomeAssistant

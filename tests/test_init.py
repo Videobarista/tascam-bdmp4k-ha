@@ -8,9 +8,9 @@ from unittest.mock import AsyncMock, call, patch
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.tascam_bdmp4k.const import DEFAULT_PORT, DOMAIN, PLAYBACK_STATUS_MAP
-from custom_components.tascam_bdmp4k.coordinator import TascamCoordinator
-from custom_components.tascam_bdmp4k.media_player import STATE_MAP
+from custom_components.tascam_bdmp4k_ha.const import DEFAULT_PORT, DOMAIN, PLAYBACK_STATUS_MAP
+from custom_components.tascam_bdmp4k_ha.coordinator import TascamCoordinator
+from custom_components.tascam_bdmp4k_ha.media_player import STATE_MAP
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import (
     CONF_HOST,
@@ -400,7 +400,7 @@ async def test_availability_is_logged_once(
     caplog: pytest.LogCaptureFixture,
 ) -> None:
     """The log says once that the player is gone and once that it is back."""
-    caplog.set_level(logging.INFO, logger="custom_components.tascam_bdmp4k")
+    caplog.set_level(logging.INFO, logger="custom_components.tascam_bdmp4k_ha")
     gone = "Tascam BD-MP4K is in standby or cannot be reached"
     back = "Tascam BD-MP4K is back online"
     await _setup(hass, mock_config_entry)
@@ -431,7 +431,7 @@ async def test_notification_brings_player_back(
     caplog: pytest.LogCaptureFixture,
 ) -> None:
     """A notification from a player that seemed gone makes it available again."""
-    caplog.set_level(logging.INFO, logger="custom_components.tascam_bdmp4k")
+    caplog.set_level(logging.INFO, logger="custom_components.tascam_bdmp4k_ha")
     player.reachable = False
     await _setup(hass, mock_config_entry)
     assert hass.states.get(MEDIA_PLAYER).state == STATE_OFF

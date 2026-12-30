@@ -7,7 +7,7 @@ from unittest.mock import AsyncMock, patch
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.tascam_bdmp4k.const import DOMAIN
+from custom_components.tascam_bdmp4k_ha.const import DOMAIN
 from homeassistant.components.button import DOMAIN as BUTTON_DOMAIN, SERVICE_PRESS
 from homeassistant.components.media_player import (
     DOMAIN as MEDIA_PLAYER_DOMAIN,
@@ -89,7 +89,7 @@ async def test_turn_on_with_wake_on_lan(
     assert state.attributes[ATTR_SUPPORTED_FEATURES] & MediaPlayerEntityFeature.TURN_ON
 
     with patch(
-        "custom_components.tascam_bdmp4k.media_player.async_send_magic_packet",
+        "custom_components.tascam_bdmp4k_ha.media_player.async_send_magic_packet",
         new=AsyncMock(),
     ) as send_magic_packet:
         await hass.services.async_call(
@@ -257,7 +257,7 @@ async def test_turn_off_shows_at_once(
     coordinator = mock_config_entry.runtime_data
     assert player.notify is not None
 
-    with patch("custom_components.tascam_bdmp4k.coordinator.monotonic") as clock:
+    with patch("custom_components.tascam_bdmp4k_ha.coordinator.monotonic") as clock:
         clock.return_value = 100.0
         await hass.services.async_call(domain, service, {ATTR_ENTITY_ID: entity_id}, blocking=True)
         assert hass.states.get(MEDIA_PLAYER).state == STATE_OFF
@@ -315,7 +315,7 @@ async def test_use_right_after_turning_off(
     assert hass.states.get(MEDIA_PLAYER).state == STATE_OFF
 
     with patch(
-        "custom_components.tascam_bdmp4k.media_player.async_send_magic_packet", new=AsyncMock()
+        "custom_components.tascam_bdmp4k_ha.media_player.async_send_magic_packet", new=AsyncMock()
     ):
         await hass.services.async_call(
             MEDIA_PLAYER_DOMAIN, service, {ATTR_ENTITY_ID: MEDIA_PLAYER}, blocking=True
@@ -351,7 +351,7 @@ async def test_wake_on_lan_failure_raises(
 
     with (
         patch(
-            "custom_components.tascam_bdmp4k.media_player.async_send_magic_packet",
+            "custom_components.tascam_bdmp4k_ha.media_player.async_send_magic_packet",
             new=AsyncMock(side_effect=OSError("Network is unreachable")),
         ),
         pytest.raises(HomeAssistantError) as error,

@@ -24,7 +24,7 @@ import sys
 import types
 
 ROOT = Path(__file__).resolve().parents[2]
-PACKAGE = "custom_components.tascam_bdmp4k"
+PACKAGE = "custom_components.tascam_bdmp4k_ha"
 MESSAGE = re.compile(r"!7[A-Z0-9]{3}[A-Z0-9+\-]*")
 COMMAND = re.compile(r"!7\??[A-Z0-9+\-]+")
 
@@ -40,7 +40,7 @@ def load_protocol() -> types.ModuleType:
         # Standalone: protocol.py only needs the standard library.
         for name, path in (
             ("custom_components", ROOT / "custom_components"),
-            (PACKAGE, ROOT / "custom_components" / "tascam_bdmp4k"),
+            (PACKAGE, ROOT / "custom_components" / "tascam_bdmp4k_ha"),
         ):
             module = types.ModuleType(name)
             module.__path__ = [str(path)]

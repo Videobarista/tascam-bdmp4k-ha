@@ -8,9 +8,9 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
-from custom_components.tascam_bdmp4k import const, protocol
-from custom_components.tascam_bdmp4k.coordinator import parse_hms, parse_number
-from custom_components.tascam_bdmp4k.protocol import (
+from custom_components.tascam_bdmp4k_ha import const, protocol
+from custom_components.tascam_bdmp4k_ha.coordinator import parse_hms, parse_number
+from custom_components.tascam_bdmp4k_ha.protocol import (
     MAX_MESSAGE_LENGTH,
     TascamBusyError,
     TascamClient,
@@ -18,7 +18,7 @@ from custom_components.tascam_bdmp4k.protocol import (
     TascamNackError,
     validate_command,
 )
-from custom_components.tascam_bdmp4k.wol import async_send_magic_packet, normalize_mac
+from custom_components.tascam_bdmp4k_ha.wol import async_send_magic_packet, normalize_mac
 from homeassistant.core import HomeAssistant
 
 
@@ -389,7 +389,7 @@ def test_normalize_mac(value: str, normalized: str | None) -> None:
 
 async def test_magic_packet(hass: HomeAssistant) -> None:
     """The magic packet is six 0xff bytes and the MAC address sixteen times."""
-    with patch("custom_components.tascam_bdmp4k.wol.socket") as mock_socket:
+    with patch("custom_components.tascam_bdmp4k_ha.wol.socket") as mock_socket:
         sock = MagicMock()
         mock_socket.socket.return_value.__enter__.return_value = sock
         await async_send_magic_packet(hass, "00:11:22:33:44:55")

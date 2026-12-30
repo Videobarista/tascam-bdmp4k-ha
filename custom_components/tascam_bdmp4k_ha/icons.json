@@ -1,0 +1,54 @@
+{
+  "entity": {
+    "button": {
+      "tray_open": {"default": "mdi:eject"},
+      "tray_close": {"default": "mdi:tray-arrow-down"},
+      "home": {"default": "mdi:home"},
+      "enter": {"default": "mdi:keyboard-return"},
+      "return": {"default": "mdi:arrow-left"},
+      "cursor_up": {"default": "mdi:chevron-up"},
+      "cursor_down": {"default": "mdi:chevron-down"},
+      "cursor_left": {"default": "mdi:chevron-left"},
+      "cursor_right": {"default": "mdi:chevron-right"},
+      "top_menu": {"default": "mdi:menu"},
+      "popup_menu": {"default": "mdi:dots-horizontal"},
+      "setup_menu": {"default": "mdi:cog"},
+      "display_info": {"default": "mdi:information-outline"},
+      "subtitle_next": {"default": "mdi:subtitles-outline"},
+      "mute_on": {"default": "mdi:volume-off"},
+      "mute_off": {"default": "mdi:volume-high"},
+      "power_off": {"default": "mdi:power"}
+    },
+    "sensor": {
+      "disc_status": {
+        "default": "mdi:disc",
+        "state": {
+          "no_disc": "mdi:tray",
+          "unformatted": "mdi:disc-alert",
+          "tray_open": "mdi:eject",
+          "tray_error": "mdi:alert-circle-outline",
+          "loading": "mdi:loading"
+        }
+      },
+      "playback_status": {
+        "default": "mdi:play-circle-outline",
+        "state": {
+          "paused": "mdi:pause-circle-outline",
+          "stopped": "mdi:stop-circle-outline",
+          "slow_reverse": "mdi:step-backward",
+          "slow_forward": "mdi:step-forward",
+          "search_reverse": "mdi:rewind",
+          "search_forward": "mdi:fast-forward",
+          "setup": "mdi:cog",
+          "media_center": "mdi:folder-play-outline",
+          "track_menu": "mdi:menu",
+          "home_menu": "mdi:home"
+        }
+      },
+      "elapsed_time": {"default": "mdi:timer-outline"},
+      "remaining_time": {"default": "mdi:timer-sand"},
+      "current_chapter": {"default": "mdi:bookmark-outline"},
+      "current_title": {"default": "mdi:movie-outline"}
+    }
+  }
+}

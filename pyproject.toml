@@ -7,7 +7,7 @@ pythonpath = ["."]
 testpaths = ["tests"]
 
 [tool.coverage.run]
-source = ["custom_components.tascam_bdmp4k"]
+source = ["custom_components.tascam_bdmp4k_ha"]
 
 [tool.coverage.report]
 # The quality scale asks for more than 95% (rule test-coverage).

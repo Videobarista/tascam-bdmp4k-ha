@@ -20,7 +20,7 @@ from unittest.mock import MagicMock, patch
 
 from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
 
-from custom_components.tascam_bdmp4k.const import DOMAIN
+from custom_components.tascam_bdmp4k_ha.const import DOMAIN
 from homeassistant.config_entries import SOURCE_USER, ConfigEntryState
 from homeassistant.const import ATTR_ENTITY_ID, CONF_HOST, CONF_MAC, CONF_PORT
 from homeassistant.core import HomeAssistant
@@ -110,7 +110,7 @@ async def test_all_traffic_goes_to_the_player(hass: HomeAssistant, socket_enable
     try:
         with (
             patch("asyncio.open_connection", new=record_connection),
-            patch("custom_components.tascam_bdmp4k.wol.socket") as mock_socket,
+            patch("custom_components.tascam_bdmp4k_ha.wol.socket") as mock_socket,
         ):
             sock = MagicMock()
             mock_socket.socket.return_value.__enter__.return_value = sock
@@ -216,7 +216,7 @@ def test_static_check_catches_leaks(tmp_path: Path) -> None:
     """The check fails on an integration that could send data elsewhere."""
     checker = _load_checker()
     leaky = tmp_path / "leaky"
-    shutil.copytree(ROOT / "custom_components" / "tascam_bdmp4k", leaky)
+    shutil.copytree(ROOT / "custom_components" / "tascam_bdmp4k_ha", leaky)
 
     manifest = json.loads((leaky / "manifest.json").read_text())
     manifest.update(

@@ -2,7 +2,7 @@
 
 The icon in this folder is a generic disc-player icon drawn for this project. It is not the
 Tascam logo or any other manufacturer artwork. The same files ship with the integration in
-`custom_components/tascam_bdmp4k/brand/`, where Home Assistant and HACS pick them up.
+`custom_components/tascam_bdmp4k_ha/brand/`, where Home Assistant and HACS pick them up.
 
 | File | Size | Used for |
 |---|---|---|

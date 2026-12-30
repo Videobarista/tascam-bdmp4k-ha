@@ -1,0 +1,159 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up a Tascam BD-MP4K",
+        "description": "Enter the network address of your Tascam BD-MP4K Blu-ray player.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "mac": "MAC address (optional)"
+        },
+        "data_description": {
+          "host": "IP address or host name of the player.",
+          "port": "TCP control port. The player always uses 9030.",
+          "mac": "Needed to switch the player on with Wake-on-LAN, for example aa:bb:cc:dd:ee:ff. Also enable network standby on the player itself."
+        }
+      },
+      "reconfigure": {
+        "title": "Change the Tascam BD-MP4K",
+        "description": "Change the network address or MAC address of your player. A new address is tested first, so switch the player on before you change it.",
+        "data": {
+          "host": "[%key:component::tascam_bdmp4k_ha::config::step::user::data::host%]",
+          "port": "[%key:component::tascam_bdmp4k_ha::config::step::user::data::port%]",
+          "mac": "[%key:component::tascam_bdmp4k_ha::config::step::user::data::mac%]"
+        },
+        "data_description": {
+          "host": "[%key:component::tascam_bdmp4k_ha::config::step::user::data_description::host%]",
+          "port": "[%key:component::tascam_bdmp4k_ha::config::step::user::data_description::port%]",
+          "mac": "[%key:component::tascam_bdmp4k_ha::config::step::user::data_description::mac%]"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect",
+      "invalid_host": "Enter an IP address or host name, without http:// or spaces",
+      "invalid_port": "The port must be between 1 and 65535",
+      "invalid_mac": "Invalid MAC address",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "Device is already configured",
+      "reconfigure_successful": "The player's settings were changed"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "disc_status": {
+        "name": "Disc status",
+        "state": {
+          "no_disc": "No disc",
+          "disc_present": "Disc present",
+          "unformatted": "Unknown disc",
+          "tray_open": "Tray open",
+          "tray_closed": "Tray closed",
+          "tray_error": "Tray error",
+          "loading": "Loading disc"
+        }
+      },
+      "playback_status": {
+        "name": "Playback status",
+        "state": {
+          "playing": "Playing",
+          "stopped": "Stopped",
+          "paused": "Paused",
+          "slow_reverse": "Slow reverse",
+          "slow_forward": "Slow forward",
+          "search_reverse": "Search reverse",
+          "search_forward": "Search forward",
+          "setup": "Setup menu",
+          "media_center": "Media center",
+          "track_menu": "Track menu",
+          "home_menu": "Home menu"
+        }
+      },
+      "elapsed_time": {
+        "name": "Time elapsed"
+      },
+      "remaining_time": {
+        "name": "Time remaining"
+      },
+      "current_chapter": {
+        "name": "Current chapter"
+      },
+      "current_title": {
+        "name": "Current title"
+      }
+    },
+    "button": {
+      "tray_open": {
+        "name": "Tray open"
+      },
+      "tray_close": {
+        "name": "Tray close"
+      },
+      "home": {
+        "name": "Menu home"
+      },
+      "enter": {
+        "name": "Menu enter"
+      },
+      "return": {
+        "name": "Menu return"
+      },
+      "cursor_up": {
+        "name": "Arrow up"
+      },
+      "cursor_down": {
+        "name": "Arrow down"
+      },
+      "cursor_left": {
+        "name": "Arrow left"
+      },
+      "cursor_right": {
+        "name": "Arrow right"
+      },
+      "top_menu": {
+        "name": "Menu top (disc)"
+      },
+      "popup_menu": {
+        "name": "Menu popup"
+      },
+      "setup_menu": {
+        "name": "Menu setup"
+      },
+      "display_info": {
+        "name": "Display info"
+      },
+      "subtitle_next": {
+        "name": "Subtitle next"
+      },
+      "mute_on": {
+        "name": "Mute on"
+      },
+      "mute_off": {
+        "name": "Mute off"
+      },
+      "power_off": {
+        "name": "Power off (standby)"
+      }
+    }
+  },
+  "exceptions": {
+    "command_refused": {
+      "message": "The player refused this command. It does not work in the current mode, for example skipping a chapter while nothing is playing."
+    },
+    "no_mac_address": {
+      "message": "The player's MAC address is not set, so it cannot be switched on with Wake-on-LAN."
+    },
+    "player_busy": {
+      "message": "The player is busy, for example loading a disc. Try again in a moment."
+    },
+    "player_unreachable": {
+      "message": "The player is switched off or cannot be reached."
+    },
+    "wake_on_lan_failed": {
+      "message": "The Wake-on-LAN packet could not be sent: {error}"
+    }
+  }
+}

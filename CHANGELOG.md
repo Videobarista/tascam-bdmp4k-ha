@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.0.0
+
+- Breaking: the domain is now `tascam_bdmp4k_ha` (was `tascam_bdmp4k`), so this integration
+  no longer clashes with another Tascam BD-MP4K integration that uses the old domain. Both
+  can now be installed side by side. Home Assistant sees version 3 as a new integration:
+  delete the old entry and add the player again; see "Upgrading from version 2" in the README
+- Changed: the repository was renamed from `tascam_bdmp4k` to `tascam-bdmp4k-ha`; GitHub
+  forwards the old links
+
 ## 2.10.1
 
 - Added: the integration brings its own icon, so Home Assistant and HACS show it without
