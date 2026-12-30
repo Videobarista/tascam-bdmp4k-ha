@@ -88,32 +88,48 @@ async def test_message_before_the_end(
     assert len(notify) == 1
 
 
-def test_marketplace_leaves_out_only_github_parts() -> None:
-    """The Marketplace hides the badges, installation, development and the star request.
+def test_marketplace_leaves_out_only_installation_steps() -> None:
+    """The Marketplace hides the Open in HACS button and the installation steps, nothing else.
 
-    A start marker without an end marker would hide the rest of the README there.
+    The badges and the star request stay visible there. A start marker without an end
+    marker would hide the rest of the README in the Marketplace.
     """
     text = README.read_text(encoding="utf-8")
     starts = re.findall(r"<!--\s*ha-marketplace:exclude-start\s*-->", text)
     ends = re.findall(r"<!--\s*ha-marketplace:exclude-end\s*-->", text)
-    assert len(starts) == len(ends) == 4
+    assert len(starts) == len(ends) == 2
 
+    hidden = re.findall(
+        r"<!--\s*ha-marketplace:exclude-start\s*-->(.*?)<!--\s*ha-marketplace:exclude-end\s*-->",
+        text,
+        flags=re.S,
+    )
     shown = re.sub(
         r"<!--\s*ha-marketplace:exclude-start\s*-->.*?<!--\s*ha-marketplace:exclude-end\s*-->",
         "",
         text,
         flags=re.S,
     )
+    button, installation = hidden
+    assert "badges/hacs_repository.svg" in button
+    assert "badge.svg" not in button.replace("badges/hacs_repository.svg", "")
+    assert installation.strip().startswith("## Installation")
+    assert "[![" not in installation
+
+    lines = shown.splitlines()
+    assert lines[0] == "# Tascam BD-MP4K for Home Assistant"
+    assert lines[2].startswith("⭐ **Using or liking this integration? Give it a star on [GitHub]")
+    assert "https://github.com/Videobarista/tascam-bdmp4k-ha" in lines[2]
+    for badge in ("hassfest.yml/badge.svg", "tests.yml/badge.svg", "scorecard", "license-MIT"):
+        assert badge in shown, badge
     headings = re.findall(r"^## (.+)$", shown, re.M)
     assert "Installation" not in headings
-    assert "Development" not in headings
-    assert "badges/hacs_repository.svg" not in shown
-    assert "⭐" not in shown
     for heading in (
         "Entities",
         "Configuration",
         "Examples",
         "Known limitations",
+        "Development",
         "Security",
         "License",
     ):

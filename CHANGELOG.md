@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.0.1
+
+- Fixed: the status badges show in the Home Assistant Marketplace again, and so do the
+  development notes; only the Open in HACS button and the installation steps are hidden
+  there
+- Changed: the request for a star moved to the top of the README
+
 ## 3.0.0
 
 - Breaking: the domain is now `tascam_bdmp4k_ha` (was `tascam_bdmp4k`), so this integration

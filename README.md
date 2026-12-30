@@ -1,6 +1,6 @@
 # Tascam BD-MP4K for Home Assistant
 
-<!-- ha-marketplace:exclude-start -->
+⭐ **Using or liking this integration? Give it a star on [GitHub](https://github.com/Videobarista/tascam-bdmp4k-ha)**, it helps others find it.
 
 [![Hassfest](https://github.com/Videobarista/tascam-bdmp4k-ha/actions/workflows/hassfest.yml/badge.svg?branch=main)](https://github.com/Videobarista/tascam-bdmp4k-ha/actions/workflows/hassfest.yml)
 [![HACS validation](https://github.com/Videobarista/tascam-bdmp4k-ha/actions/workflows/hacs.yml/badge.svg?branch=main)](https://github.com/Videobarista/tascam-bdmp4k-ha/actions/workflows/hacs.yml)
@@ -15,6 +15,8 @@
 [![Code style: Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![Release](https://img.shields.io/github/v/release/Videobarista/tascam-bdmp4k-ha?display_name=tag)](https://github.com/Videobarista/tascam-bdmp4k-ha/releases)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Videobarista/tascam-bdmp4k-ha/badge)](https://scorecard.dev/viewer/?uri=github.com/Videobarista/tascam-bdmp4k-ha)
+
+<!-- ha-marketplace:exclude-start -->
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Videobarista&repository=tascam-bdmp4k-ha&category=integration)
 
@@ -321,8 +323,6 @@ Some rules do not apply to this player. The main one is discovery: it was built 
 reason per rule are recorded in
 [`quality_scale.yaml`](custom_components/tascam_bdmp4k_ha/quality_scale.yaml).
 
-<!-- ha-marketplace:exclude-start -->
-
 ## Development
 
 The tests use Home Assistant's own test package, `pytest-homeassistant`, on the same
@@ -335,8 +335,6 @@ pytest --cov --cov-report=term-missing
 
 Code style is checked with [Ruff](https://docs.astral.sh/ruff/) (configuration in
 `ruff.toml`); see [CONTRIBUTING.md](CONTRIBUTING.md).
-
-<!-- ha-marketplace:exclude-end -->
 
 ## Local only
 
@@ -371,13 +369,6 @@ port 9030 can control it. The integration only sends its own fixed commands and 
 everything the player sends as untrusted, but the real protection is the network: put the
 player on an isolated VLAN and allow port 9030 only from Home Assistant. See
 [SECURITY.md](SECURITY.md) for the safeguards and a recommended network setup.
-
-<!-- ha-marketplace:exclude-start -->
-
-If this integration is useful to you, a ⭐ on
-[GitHub](https://github.com/Videobarista/tascam-bdmp4k-ha) helps other users find it.
-
-<!-- ha-marketplace:exclude-end -->
 
 ## License
 
