@@ -35,7 +35,7 @@ body:
     attributes:
       label: Relevant log output
       description: >
-        Enable debug logging for custom_components.tascam_bdmp4k and paste
+        Enable debug logging for custom_components.tascam_bdmp4k_ha and paste
         the relevant lines here. Remove IP addresses first.
       render: text
   - type: checkboxes
